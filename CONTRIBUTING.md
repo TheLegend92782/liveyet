@@ -26,11 +26,11 @@ One feature = one file in `features/`. You don't need to touch any code.
   "classes": ["UIBlur"],
   "members": [{ "name": "AlphaMode", "on": ["MaterialVariant"] }],
   "enums": ["CameraMode.Example"],
-  "props": [{ "class": "MaterialVariant", "name": "AlphaMode", "equals": [1, 3] }]
+  "props": [{ "class": "MaterialVariant", "name": "AlphaMode", "equals": [0, 1, 2] }]
 }
 ```
 
-`classes` finds the object in place files and in `Instance.new`. `members` finds a property or method in scripts. Add `"maybe": true` if using it is only sometimes a problem. `props` finds a saved value in a place file.
+`classes` finds the object in place files and in `Instance.new`. `members` finds a property or method in scripts. Add `"maybe": true` if using it is only sometimes a problem. `props` finds a saved value in a place file. For an enum, use the numbers from the Roblox docs and leave out the default, or every file will be flagged.
 
 ## Rules
 

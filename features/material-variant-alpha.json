@@ -21,8 +21,9 @@
         "class": "MaterialVariant",
         "name": "AlphaMode",
         "equals": [
+          0,
           1,
-          3
+          2
         ]
       }
     ]

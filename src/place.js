@@ -132,8 +132,10 @@ function pathOf(items, id) {
 
 /** Check a place or model file. bytes: Uint8Array. */
 export function scanPlace(bytes, features) {
-  const head = text.decode(bytes.subarray(0, 8));
-  if (!head.startsWith('<roblox')) throw new Error('This is not a Roblox place or model file.');
+  const isBinary = text.decode(bytes.subarray(0, 8)) === '<roblox!';
+  // Some tools write an <?xml ...?> line or a comment before <roblox>.
+  const xmlStart = /^\s*(<\?xml[^>]*\?>\s*)?(<!--[\s\S]*?-->\s*)*<roblox[\s>]/;
+  if (!isBinary && !xmlStart.test(text.decode(bytes.subarray(0, 4096)))) throw new Error('This is not a Roblox place or model file.');
   const wanted = new Set();
   const classes = new Map();
   const props = [];
@@ -141,7 +143,7 @@ export function scanPlace(bytes, features) {
     for (const c of f.detect?.classes ?? []) classes.set(c, f);
     for (const p of f.detect?.props ?? []) { wanted.add(`${p.class}.${p.name}`); props.push({ f, p }); }
   }
-  const items = head === '<roblox!' ? readBinary(bytes, wanted) : readXml(text.decode(bytes), wanted);
+  const items = isBinary ? readBinary(bytes, wanted) : readXml(text.decode(bytes), wanted);
   const findings = [];
   let scripts = 0;
   for (const [id, it] of items) {

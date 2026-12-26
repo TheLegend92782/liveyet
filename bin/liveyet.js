@@ -79,11 +79,11 @@ if (cmd === 'list') {
     for (const file of walk(p)) {
       const ext = extname(file).toLowerCase();
       if (!CODE.has(ext) && !PLACE.has(ext)) die(`Can't read ${file}. Give me a script or a place file.`);
-      files++;
       const name = relative(process.cwd(), file) || file;
       try {
         const found = CODE.has(ext) ? scanLuau(readFileSync(file, 'utf8'), rules) : scanPlace(new Uint8Array(readFileSync(file)), rules).findings;
         for (const x of found) results.push({ file: name, ...x });
+        files++;
       } catch (e) { broken.push({ file: name, error: e.message }); }
     }
   }
@@ -103,8 +103,9 @@ if (cmd === 'list') {
     for (const b of broken) console.error(`\n${red("CAN'T READ")}  ${b.file}: ${b.error}`);
     const n = new Set(bad.map((r) => r.id)).size;
     const maybe = new Set(results.map((r) => r.id)).size - n;
-    if (!files) console.log(yellow('No scripts or place files found here, so nothing was checked.'));
-    else console.log(`\n${n ? red(`${n} feature${n > 1 ? 's' : ''} not live yet`) : green('Nothing here is known to be stuck in beta')}${maybe ? yellow(`, ${maybe} to look at`) : ''}  ${dim(`(${files} file${files === 1 ? '' : 's'} checked)`)}`);
+    if (!files && broken.length) console.log(yellow('\nNothing was checked.'));
+    else if (!files) console.log(yellow('No scripts or place files found here, so nothing was checked.'));
+    else console.log(`\n${n ? red(`${n} feature${n > 1 ? 's' : ''} not live yet`) : green('Nothing here is known to be stuck in beta')}${maybe ? yellow(`, ${maybe} to look at`) : ''}  ${dim(`(${files} file${files === 1 ? '' : 's'} checked${broken.length ? `, ${broken.length} could not be read` : ''})`)}`);
   }
   // exitCode, not exit(): long output to a pipe must finish first.
   process.exitCode = broken.length || !files ? 2 : bad.length ? 1 : 0;

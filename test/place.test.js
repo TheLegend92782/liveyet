@@ -50,6 +50,16 @@ local v = Instance.new("VideoPlayer") -- <Item class="UIBlur">]]></ProtectedStri
     <Item class="MaterialVariant" referent="3"><Properties><token name="AlphaMode">1</token></Properties></Item></roblox>`;
   assert.deepEqual(got(enc.encode(xml)), WANT);
 });
+test('reads XML that starts with an <?xml ?> line, a BOM or a comment', () => {
+  const body = '<roblox version="4"><Item class="UIBlur" referent="0"><Properties><string name="Name">Blur</string></Properties></Item></roblox>\n';
+  for (const top of ['<?xml version="1.0" encoding="utf-8"?>\n', '\uFEFF<?xml version="1.0"?>\r\n', '<!-- made by a tool -->\n']) {
+    assert.deepEqual(got(enc.encode(top + body)), [['ui-blur', 'Blur', undefined]]);
+  }
+});
+test('MaterialVariant: every mode but the default (Opaque, 3) is flagged', () => {
+  const at = (n) => got(enc.encode(`<roblox version="4"><Item class="MaterialVariant" referent="0"><Properties><token name="AlphaMode">${n}</token></Properties></Item></roblox>`)).length;
+  assert.deepEqual([0, 1, 2, 3].map(at), [1, 1, 1, 0]);
+});
 test('says so when the file is not a place', () => assert.throws(() => scanPlace(enc.encode('hello world'), rules), /not a Roblox/));
 test('says so when the file is cut off', () => { const b = binary(true); assert.throws(() => scanPlace(b.subarray(0, b.length - 200), rules), /cut off/);
   assert.throws(() => scanPlace(enc.encode('<roblox version="4"><Item class="Folder">'), rules), /cut off/);
