@@ -2,6 +2,8 @@
 
 **Is this Roblox feature live yet?** Many features work in Studio for months before they work in published games. LiveYet tells you which ones, and finds them in your game before your players do.
 
+**[Try it in your browser](https://thelegend92782.github.io/liveyet/)**, nothing to install.
+
 ```
 $ npx github:TheLegend92782/liveyet UIBlur
 
@@ -21,7 +23,7 @@ npx github:TheLegend92782/liveyet check src
 npx github:TheLegend92782/liveyet check game.rbxl
 ```
 
-It reads `.luau .lua .rbxl .rbxm .rbxlx .rbxmx`. Nothing is uploaded. The exit code is 1 when something is not live, so it can stop a release. There is also a web page (`dist/index.html` after `npm run build`) where you drop a file in.
+It reads `.luau .lua .rbxl .rbxm .rbxlx .rbxmx`. Nothing is uploaded. The exit code is 1 when something is not live, so it can stop a release. You can also drop a file into the [web page](https://thelegend92782.github.io/liveyet/), it is read in your browser.
 
 | Option | What it does |
 |---|---|

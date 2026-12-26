@@ -15,6 +15,7 @@
   },
   "keywords": ["roblox", "luau", "studio", "beta", "lint", "rojo", "claude-code", "agent-skill"],
   "license": "MIT",
+  "homepage": "https://thelegend92782.github.io/liveyet/",
   "repository": "github:TheLegend92782/liveyet",
   "dependencies": { "fzstd": "^0.1.1" }
 }
