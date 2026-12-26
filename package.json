@@ -11,9 +11,10 @@
     "build": "node scripts/build.js",
     "test": "node scripts/build.js && node --test",
     "watch-forum": "node scripts/watch.js",
-    "prepack": "node scripts/build.js"
+    "prepare": "node scripts/build.js"
   },
   "keywords": ["roblox", "luau", "studio", "beta", "lint", "rojo", "claude-code", "agent-skill"],
   "license": "MIT",
+  "repository": "github:TheLegend92782/liveyet",
   "dependencies": { "fzstd": "^0.1.1" }
 }

@@ -3,7 +3,7 @@
 **Is this Roblox feature live yet?** Many features work in Studio for months before they work in published games. LiveYet tells you which ones, and finds them in your game before your players do.
 
 ```
-$ npx liveyet UIBlur
+$ npx github:TheLegend92782/liveyet UIBlur
 
 NOT YET  UIBlur  Studio only, since 2026-12-09
   Blurs everything behind a UI element, like frosted glass.
@@ -14,8 +14,11 @@ NOT YET  UIBlur  Studio only, since 2026-12-09
 ## Check your whole game
 
 ```
-npx liveyet check src            # scripts
-npx liveyet check game.rbxl      # a place file, scripts inside it too
+# scripts
+npx github:TheLegend92782/liveyet check src
+
+# a place file, scripts inside it too
+npx github:TheLegend92782/liveyet check game.rbxl
 ```
 
 It reads `.luau .lua .rbxl .rbxm .rbxlx .rbxmx`. Nothing is uploaded. The exit code is 1 when something is not live, so it can stop a release. There is also a web page (`dist/index.html` after `npm run build`) where you drop a file in.
@@ -25,6 +28,14 @@ It reads `.luau .lua .rbxl .rbxm .rbxlx .rbxmx`. Nothing is uploaded. The exit c
 | `--strict` | also fail on "maybe" matches |
 | `--allow ui-blur` | skip a feature on purpose |
 | `--json` | output for other tools |
+
+## In GitHub Actions
+
+```yaml
+- uses: actions/checkout@v7
+- uses: TheLegend92782/liveyet@main
+  with: { path: src }
+```
 
 ## With AI agents
 
