@@ -17,5 +17,6 @@ Run `npx github:TheLegend92782/liveyet <name>`, for example `npx github:TheLegen
 Run `npx github:TheLegend92782/liveyet check <scripts folder or place file>`.
 
 - Exit code 0: nothing on the list was found. 1: something is not live. 2: a file could not be read, or nothing was checked.
+- A clean result covers only the features on the list. The output names the ones it can't find, so check those by hand and never tell the user "everything is live".
 - Lines marked "maybe" need a look at the code.
 - Do not hide a result with `--allow` unless the user says so.

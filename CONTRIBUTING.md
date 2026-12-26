@@ -30,7 +30,7 @@ One feature = one file in `features/`. You don't need to touch any code.
 }
 ```
 
-`classes` finds the object in place files and in `Instance.new`. `members` finds a property or method in scripts. Add `"maybe": true` if using it is only sometimes a problem. `props` finds a saved value in a place file. For an enum, use the numbers from the Roblox docs and leave out the default, or every file will be flagged.
+`classes` finds the object in place files and in `Instance.new`. `members` finds a property or method in scripts. Add `"maybe": true` if using it is only sometimes a problem. Add `"except": ["Opaque"]` for a value that is the default, so setting it is fine. `props` finds a saved value in a place file. For an enum, use the numbers from the Roblox docs and leave out the default, or every file will be flagged.
 
 ## Rules
 

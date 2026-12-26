@@ -44,6 +44,7 @@ function show(f) {
   if (f.players) console.log(`  ${bold('In live games:')} ${f.players}`);
   if (f.instead) console.log(`  ${bold(f.status === 'live' ? 'Good to know:' : 'Use for now:')} ${f.instead}`);
   if (f.note) console.log(`  ${bold('Note:')} ${f.note}`);
+  if (f.status !== 'live' && !f.detect) console.log(`  ${bold('Heads up:')} check can't find this one, look for it yourself.`);
   if (f.apis) console.log(`  ${dim(f.apis.join('  '))}`);
   console.log(`  ${dim(`${f.source}  (checked ${f.checked})`)}`);
 }
@@ -101,11 +102,13 @@ if (cmd === 'list') {
       console.log(`  ${dim(f.source)}`);
     }
     for (const b of broken) console.error(`\n${red("CAN'T READ")}  ${b.file}: ${b.error}`);
+    const blind = features.filter((f) => f.status !== 'live' && !f.detect);
     const n = new Set(bad.map((r) => r.id)).size;
     const maybe = new Set(results.map((r) => r.id)).size - n;
     if (!files && broken.length) console.log(yellow('\nNothing was checked.'));
     else if (!files) console.log(yellow('No scripts or place files found here, so nothing was checked.'));
     else console.log(`\n${n ? red(`${n} feature${n > 1 ? 's' : ''} not live yet`) : green('Nothing here is known to be stuck in beta')}${maybe ? yellow(`, ${maybe} to look at`) : ''}  ${dim(`(${files} file${files === 1 ? '' : 's'} checked${broken.length ? `, ${broken.length} could not be read` : ''})`)}`);
+    if (files && blind.length) console.log(dim(`Only covers features on the list. Can't be checked, look yourself: ${blind.map((f) => f.name).join('; ')}.`));
   }
   // exitCode, not exit(): long output to a pipe must finish first.
   process.exitCode = broken.length || !files ? 2 : bad.length ? 1 : 0;

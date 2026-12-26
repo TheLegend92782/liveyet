@@ -1,6 +1,7 @@
 const features = DATA.features;
 const byId = new Map(features.map((f) => [f.id, f]));
 const pending = features.filter((f) => f.status !== 'live');
+const blind = pending.filter((f) => !f.detect);
 const $ = (id) => document.getElementById(id);
 
 /** Tiny element helper. Text always goes in as text, never as HTML. */
@@ -53,6 +54,7 @@ function show(f, setHash = true) {
     ['What players see', f.players ?? s.line],
     [f.status === 'live' ? 'Good to know' : 'Use this for now', f.instead],
     ['Note', f.note],
+    ['Heads up', f.status !== 'live' && !f.detect && 'The game check below can\'t find this one. Look for it yourself.'],
     ['API', f.apis?.join(', ')],
   ].filter(([, v]) => v);
   $('answer').replaceChildren(
@@ -77,7 +79,7 @@ function report(results, files, errors) {
   const sure = ids.filter((id) => results.some((r) => r.id === id && r.sure)).length;
   const maybe = ids.length - sure;
   const sum = sure ? `${sure} feature${sure > 1 ? 's' : ''} not live yet` : maybe ? 'Nothing certain, but take a look' : files ? 'Nothing here is known to be stuck in beta' : 'Nothing was checked';
-  $('report').replaceChildren(
+  $('report').replaceChildren(...[
     el('p', { className: 'sum' }, sum),
     ...ids.map((id) => {
       const f = byId.get(id);
@@ -89,7 +91,8 @@ function report(results, files, errors) {
         f.instead ? el('p', {}, el('b', {}, 'Use this for now: '), f.instead) : null);
     }),
     ...errors.map((e) => el('p', {}, e)),
-  );
+    files ? el('p', { className: 'tiny' }, `This only covers features on the list. ${blind.length} of them can't be found by a check, so look yourself: ${blind.map((f) => f.name).join('; ')}.`) : null,
+  ].filter(Boolean));
   if (ids.length) show(byId.get(ids[0]));
 }
 

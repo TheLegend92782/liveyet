@@ -13,6 +13,9 @@
         "name": "AlphaMode",
         "on": [
           "MaterialVariant"
+        ],
+        "except": [
+          "Opaque"
         ]
       }
     ],
@@ -33,6 +36,7 @@
       "local m = Instance.new(\"MaterialVariant\")\nm.AlphaMode = Enum.AlphaMode.Transparency"
     ],
     "ignores": [
+      "local m = Instance.new(\"MaterialVariant\")\nm.AlphaMode = Enum.AlphaMode.Opaque",
       "local s = Instance.new(\"SurfaceAppearance\")\ns.AlphaMode = Enum.AlphaMode.Transparency"
     ]
   },

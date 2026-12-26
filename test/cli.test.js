@@ -26,6 +26,9 @@ test('check: 1 when something is not live, 0 when clean, 2 when nothing was chec
   assert.equal(run('check', '/no/such/path').status, 2);
   assert.equal(run('check', folder({ 'a.rbxl': 'broken' })).status, 2);
 });
+test('a clean check names what it cannot find', () => {
+  assert.match(run('check', folder({ 'a.luau': 'print(1)' })).stdout, /Can't be checked.*High-Fidelity Motion/);
+});
 test('check --json', () => {
   const j = JSON.parse(run('check', folder({ 'a.luau': 'local b = Instance.new("UIBlur")' }), '--json').stdout);
   assert.equal(j.files, 1);

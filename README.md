@@ -46,6 +46,8 @@ AI models do not know what went live last month. Copy [`skills/liveyet`](skills/
 ## What it can't do
 
 - It only knows the features in [`features/`](features). A clean check is not proof that everything is live.
+- A few features can only be looked up, because nothing in a script or file gives them away. `check` names them every time.
+- Some settings are only found when a script uses them, not when they were clicked in Studio and saved in the place file.
 - Scripts are read without running them. When it can't be sure, it says "maybe".
 - Roblox can change a feature any day. Every card has a link and the day it was checked.
 

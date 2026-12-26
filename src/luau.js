@@ -178,6 +178,8 @@ export function scanLuau(src, features) {
     for (const { f, m } of members.get(t.v)) {
       if (type && m.on && !m.on.includes(type)) continue;
       if (key && !type) continue; // a plain table that happens to use this word
+      // `x.Prop = Enum.Kind.Default` changes nothing, so it is fine
+      if (m.except && next?.v === '=' && toks[i + 2]?.v === 'Enum' && m.except.includes(toks[i + 6]?.v)) continue;
       const sure = !m.maybe && (!m.on || m.on.includes(type));
       if (!sure && !m.maybe && !m.on.some((c) => seen.has(c))) continue;
       add(f, t, m.on ? `${m.on.includes(type) ? type : m.on[0]}.${m.name}` : m.name, sure);
