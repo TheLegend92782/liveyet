@@ -1,0 +1,26 @@
+{
+  "id": "ui-blur",
+  "name": "UIBlur",
+  "status": "studio",
+  "area": "UI",
+  "since": "2026-12-09",
+  "summary": "Blurs everything behind a UI element, like frosted glass.",
+  "players": "No blur. Games using it cannot be published during the beta.",
+  "instead": "A half see-through dark frame, or BlurEffect in Lighting to blur the whole 3D world.",
+  "detect": {
+    "classes": [
+      "UIBlur"
+    ]
+  },
+  "test": {
+    "flags": [
+      "local b = Instance.new(\"UIBlur\")"
+    ],
+    "ignores": [
+      "local b = Instance.new(\"BlurEffect\")",
+      "-- UIBlur would be nice here"
+    ]
+  },
+  "source": "https://devforum.roblox.com/t/5025072",
+  "checked": "2026-12-26"
+}

@@ -1,0 +1,15 @@
+{
+  "id": "emissive-masks",
+  "name": "Emissive masks",
+  "status": "live",
+  "area": "Materials",
+  "since": "2026-02-12",
+  "summary": "Make only part of a texture glow.",
+  "apis": [
+    "SurfaceAppearance.EmissiveMaskContent",
+    "SurfaceAppearance.EmissiveStrength",
+    "SurfaceAppearance.EmissiveTint"
+  ],
+  "source": "https://devforum.roblox.com/t/4357705",
+  "checked": "2026-12-26"
+}

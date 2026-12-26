@@ -1,0 +1,86 @@
+{
+  "id": "material-coat",
+  "name": "Material coat, occlusion and surface controls",
+  "status": "early",
+  "area": "Materials",
+  "since": "2026-12-11",
+  "summary": "Clear coat, occlusion maps and finer surface settings.",
+  "players": "Publishing is turned off while you are in this program.",
+  "detect": {
+    "members": [
+      {
+        "name": "CoatWeight",
+        "on": [
+          "SurfaceAppearance",
+          "MaterialVariant"
+        ]
+      },
+      {
+        "name": "CoatColor",
+        "on": [
+          "SurfaceAppearance",
+          "MaterialVariant"
+        ]
+      },
+      {
+        "name": "CoatRoughness",
+        "on": [
+          "SurfaceAppearance",
+          "MaterialVariant"
+        ]
+      },
+      {
+        "name": "CoatDarkening",
+        "on": [
+          "SurfaceAppearance",
+          "MaterialVariant"
+        ]
+      },
+      {
+        "name": "CoatFlattenNormal",
+        "on": [
+          "SurfaceAppearance",
+          "MaterialVariant"
+        ]
+      },
+      {
+        "name": "OcclusionMapContent",
+        "on": [
+          "SurfaceAppearance",
+          "MaterialVariant"
+        ]
+      },
+      {
+        "name": "OcclusionStrength",
+        "on": [
+          "SurfaceAppearance",
+          "MaterialVariant"
+        ]
+      },
+      {
+        "name": "MicroOcclusionStrength",
+        "on": [
+          "SurfaceAppearance",
+          "MaterialVariant"
+        ]
+      },
+      {
+        "name": "SpecularWeight",
+        "on": [
+          "SurfaceAppearance",
+          "MaterialVariant"
+        ]
+      }
+    ]
+  },
+  "test": {
+    "flags": [
+      "local s = Instance.new(\"SurfaceAppearance\")\ns.CoatWeight = 1"
+    ],
+    "ignores": [
+      "local s = Instance.new(\"SurfaceAppearance\")\ns.ColorMap = \"x\""
+    ]
+  },
+  "source": "https://devforum.roblox.com/t/5027583",
+  "checked": "2026-12-26"
+}

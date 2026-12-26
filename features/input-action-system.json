@@ -1,0 +1,15 @@
+{
+  "id": "input-action-system",
+  "name": "Input Action System",
+  "status": "live",
+  "area": "Input",
+  "since": "2026-06-11",
+  "summary": "One input setup for keyboard, gamepad and touch.",
+  "apis": [
+    "InputContext",
+    "InputAction",
+    "InputBinding"
+  ],
+  "source": "https://devforum.roblox.com/t/4678416",
+  "checked": "2026-12-26"
+}

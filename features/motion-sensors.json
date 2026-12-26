@@ -1,0 +1,31 @@
+{
+  "id": "motion-sensors",
+  "name": "Motion controls (gyro) in the Input Action System",
+  "status": "early",
+  "area": "Input",
+  "since": "2026-12-08",
+  "summary": "Tilt and turn the device as input, bound like any key.",
+  "players": "Only works for accounts inside the program.",
+  "instead": "UserInputService:GetDeviceRotation() on phones.",
+  "detect": {
+    "enums": [
+      "KeyCode.YawRate",
+      "KeyCode.PitchRate",
+      "KeyCode.RollRate",
+      "KeyCode.RotationRate",
+      "KeyCode.PitchTilt",
+      "KeyCode.RollTilt",
+      "KeyCode.SpatialOrientation"
+    ]
+  },
+  "test": {
+    "flags": [
+      "binding.KeyCode = Enum.KeyCode.YawRate"
+    ],
+    "ignores": [
+      "binding.KeyCode = Enum.KeyCode.ButtonR2"
+    ]
+  },
+  "source": "https://devforum.roblox.com/t/5023613",
+  "checked": "2026-12-26"
+}

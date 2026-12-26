@@ -1,0 +1,40 @@
+{
+  "id": "material-variant-alpha",
+  "name": "Alpha mode on MaterialVariant",
+  "status": "studio",
+  "area": "Materials",
+  "since": "2026-02-18",
+  "summary": "See-through materials using the color map alpha.",
+  "players": "Staff on the forum link broken materials in published games to this beta being on.",
+  "instead": "SurfaceAppearance.AlphaMode on a MeshPart, which is live.",
+  "detect": {
+    "members": [
+      {
+        "name": "AlphaMode",
+        "on": [
+          "MaterialVariant"
+        ]
+      }
+    ],
+    "props": [
+      {
+        "class": "MaterialVariant",
+        "name": "AlphaMode",
+        "equals": [
+          1,
+          3
+        ]
+      }
+    ]
+  },
+  "test": {
+    "flags": [
+      "local m = Instance.new(\"MaterialVariant\")\nm.AlphaMode = Enum.AlphaMode.Transparency"
+    ],
+    "ignores": [
+      "local s = Instance.new(\"SurfaceAppearance\")\ns.AlphaMode = Enum.AlphaMode.Transparency"
+    ]
+  },
+  "source": "https://devforum.roblox.com/t/4406303",
+  "checked": "2026-12-26"
+}

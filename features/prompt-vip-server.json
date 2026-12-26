@@ -1,0 +1,13 @@
+{
+  "id": "prompt-vip-server",
+  "name": "Sell private servers inside your game",
+  "status": "live",
+  "area": "Money",
+  "since": "2026-12-03",
+  "summary": "Ask a player to set up a private server without leaving.",
+  "apis": [
+    "MarketplaceService:PromptVIPServerPurchase"
+  ],
+  "source": "https://devforum.roblox.com/t/5014427",
+  "checked": "2026-12-26"
+}

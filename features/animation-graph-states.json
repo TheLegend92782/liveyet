@@ -1,0 +1,14 @@
+{
+  "id": "animation-graph-states",
+  "name": "State machines in Animation Graphs",
+  "status": "live",
+  "area": "Animation",
+  "since": "2026-11-19",
+  "summary": "Animation states and transitions with no script.",
+  "apis": [
+    "State Machine node",
+    "Expression node"
+  ],
+  "source": "https://devforum.roblox.com/t/4997058",
+  "checked": "2026-12-26"
+}

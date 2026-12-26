@@ -1,0 +1,13 @@
+{
+  "id": "ui-particles",
+  "name": "UI Particles",
+  "status": "live",
+  "area": "UI",
+  "since": "2026-12-09",
+  "summary": "2D particles from any UI element.",
+  "apis": [
+    "ParticleEmitter2D"
+  ],
+  "source": "https://devforum.roblox.com/t/4996850",
+  "checked": "2026-12-26"
+}

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>LiveYet for Roblox</title>
+<meta name="claude:search" content="A lookup and checker for Roblox features. Type a feature name to see if it works in published games or only in Studio, or drop a place file or paste a script to find beta features before publishing. A drawn station gate opens or stays shut with the answer. Like caniuse, for Roblox.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Look up whether a Roblox feature works in live games or only in Studio, and check your place file before you publish.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap">
+<style>
+/*CSS*/
+</style>
+</head>
+<body>
+<main>
+  <section class="scene" id="scene" data-state="shut" aria-label="Station gate that opens when a feature is live">
+    <svg viewBox="0 0 390 440" aria-hidden="true">
+      <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="s1"/><stop offset=".55" class="s2"/><stop offset="1" class="s3"/></linearGradient>
+        <linearGradient id="metal" x1="0" y1="0" x2="1" y2="0"><stop offset="0" class="m1"/><stop offset="1" class="m2"/></linearGradient>
+        <linearGradient id="road" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="r1"/><stop offset="1" class="r2"/></linearGradient>
+      </defs>
+      <rect width="390" height="300" fill="url(#sky)"/>
+      <circle class="sun" cx="318" cy="150" r="24"/>
+      <path class="hill" d="M0 262Q60 196 132 228T262 206T390 246V310H0Z"/>
+      <g id="city"></g>
+      <rect class="floor" y="290" width="390" height="150"/>
+      <path d="M150 290H240L330 440H60Z" fill="url(#road)"/>
+      <path class="dash" d="M195 294V306M195 316V334M195 348V372"/>
+      <g class="flap left"><path d="M119 312h70q6 0 6 6v52q0 6-6 6h-70z"/><path class="bar" d="M126 336h62v16h-62z"/></g>
+      <g class="flap right"><path d="M271 312h-70q-6 0-6 6v52q0 6 6 6h70z"/><path class="bar" d="M264 336h-62v16h62z"/></g>
+      <g class="box"><path fill="url(#metal)" d="M34 292q0-10 10-10h66q10 0 10 10v148H34z"/><path class="top" d="M34 294q0-12 10-12h66q10 0 10 12v6H34z"/><rect class="lamp" x="54" y="318" width="46" height="46" rx="8"/><path class="mark no" d="M66 330l22 22M88 330l-22 22"/><path class="mark yes" d="M65 342l8 9 17-19"/></g>
+      <g class="box"><path fill="url(#metal)" d="M270 292q0-10 10-10h66q10 0 10 10v148h-86z"/><path class="top" d="M270 294q0-12 10-12h66q10 0 10 12v6h-86z"/><rect class="lamp" x="290" y="318" width="46" height="46" rx="8"/><path class="mark no" d="M302 330l22 22M324 330l-22 22"/><path class="mark yes" d="M301 342l8 9 17-19"/></g>
+      <g class="walker"><g class="bob">
+        <ellipse class="shade" cx="195" cy="430" rx="26" ry="5"/>
+        <rect class="legs" x="180" y="399" width="13" height="30" rx="2"/><rect class="legs" x="197" y="399" width="13" height="30" rx="2"/>
+        <rect class="coat" x="177" y="364" width="36" height="38" rx="4"/><path class="coat2" d="M202 364h7a4 4 0 0 1 4 4v30a4 4 0 0 1-4 4h-7z"/>
+        <rect class="coat" x="166" y="366" width="10" height="31" rx="4"/><rect class="coat2" x="214" y="366" width="10" height="31" rx="4"/>
+        <rect class="skin" x="183" y="339" width="24" height="25" rx="5"/><path class="hair" d="M181 343q0-9 9-9h11q9 0 9 9v13H181z"/>
+      </g></g>
+    </svg>
+    <div class="board" aria-live="polite"><p id="bName"></p><p id="bState"></p></div>
+    <button class="ticket" id="ticket" type="button">Try another ticket</button>
+  </section>
+
+  <div class="side">
+    <h1>Is it live yet?</h1>
+    <p class="lead">Some Roblox features work in Studio but not in your published game. Look one up, or check your whole game.</p>
+
+    <form id="find" role="search">
+      <label for="q">Feature name or API</label>
+      <input id="q" type="search" placeholder="UIBlur" autocomplete="off" autocapitalize="off" spellcheck="false">
+      <ul id="hits" hidden></ul>
+    </form>
+    <article id="answer" aria-live="polite"></article>
+
+    <section id="check">
+      <h2>Check your whole game</h2>
+      <p>Pick a place file, model or script. It is read right here in your browser and never uploaded.</p>
+      <label class="big" for="file">Pick a file</label>
+      <input id="file" type="file" multiple accept=".rbxl,.rbxm,.rbxlx,.rbxmx,.lua,.luau">
+      <label for="code">Or paste a script</label>
+      <textarea id="code" rows="4" spellcheck="false" placeholder='local blur = Instance.new("UIBlur")'></textarea>
+      <div id="report" aria-live="polite"></div>
+    </section>
+
+    <details id="all"><summary id="allSum"></summary>
+      <div class="tabs" id="tabs"></div>
+      <ul id="list"></ul>
+    </details>
+    <details><summary>Use it in your terminal or with an AI agent</summary>
+      <p>Look one up:</p><pre>npx liveyet UIBlur</pre>
+      <p>Check a project before you publish (it fails if something is not live):</p><pre>npx liveyet check src game.rbxl</pre>
+      <p>The repo also has a skill file, so Claude Code and other agents check a feature before they use it in your game.</p>
+    </details>
+    <details><summary>Where the answers come from</summary>
+      <p>Each answer comes from a Roblox announcement or doc page, linked on the card with the day it was last checked. Roblox can change things any day, so open the link if it matters.</p>
+      <p>A clean check means none of the features on this list were found. It is not proof that everything in your game is live.</p>
+      <p>Missing or wrong? Each feature is one small file, so anyone can add or fix one.</p>
+      <p class="tiny">Not made by or connected to Roblox. Compressed files are read with fzstd (MIT License, © 2020 Arjun Barrett).</p>
+    </details>
+  </div>
+</main>
+<script>
+/*JS*/
+</script>
+</body>
+</html>

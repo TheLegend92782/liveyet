@@ -1,0 +1,11 @@
+{
+  "id": "sdf-terrain",
+  "name": "Smooth voxel terrain, virtual texturing, projected decals",
+  "status": "early",
+  "area": "Terrain",
+  "since": "2026-12-02",
+  "summary": "Smoother terrain and sharper ground from far away.",
+  "players": "Publishing is turned off while you are in this program.",
+  "source": "https://devforum.roblox.com/t/5012799",
+  "checked": "2026-12-26"
+}

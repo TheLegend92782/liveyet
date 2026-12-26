@@ -1,0 +1,15 @@
+name: Add or fix a feature
+description: Something is missing, or a status is wrong.
+body:
+  - type: input
+    id: name
+    attributes: { label: Feature, placeholder: UIBlur }
+    validations: { required: true }
+  - type: dropdown
+    id: status
+    attributes: { label: What is it right now?, options: [Live, Studio only, Early access, Not sure] }
+    validations: { required: true }
+  - type: input
+    id: source
+    attributes: { label: Link to the Roblox post or docs page }
+    validations: { required: true }

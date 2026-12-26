@@ -1,0 +1,29 @@
+{
+  "id": "fitting-maps",
+  "name": "Fitting Maps for layered clothing",
+  "status": "studio",
+  "area": "Avatar",
+  "since": "2026-12-04",
+  "summary": "Maps that keep clothing in shape on every body.",
+  "players": "Items and games using them cannot be published during the beta.",
+  "detect": {
+    "members": [
+      {
+        "name": "TargetShaping",
+        "on": [
+          "WrapLayer"
+        ]
+      }
+    ]
+  },
+  "test": {
+    "flags": [
+      "local w = Instance.new(\"WrapLayer\")\nw.TargetShaping = 1"
+    ],
+    "ignores": [
+      "local w = Instance.new(\"WrapLayer\")\nw.Puffiness = 1"
+    ]
+  },
+  "source": "https://devforum.roblox.com/t/5014752",
+  "checked": "2026-12-26"
+}

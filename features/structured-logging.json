@@ -1,0 +1,16 @@
+{
+  "id": "structured-logging",
+  "name": "Structured logging",
+  "status": "live",
+  "area": "Debugging",
+  "since": "2026-06-04",
+  "summary": "Logs with data you can search.",
+  "apis": [
+    "LogService:Info",
+    "LogService:Warn",
+    "LogService:Error",
+    "LogService:Output"
+  ],
+  "source": "https://devforum.roblox.com/t/4668415",
+  "checked": "2026-12-26"
+}

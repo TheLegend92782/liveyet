@@ -1,0 +1,15 @@
+{
+  "id": "serialize-value",
+  "name": "SerializeValue",
+  "status": "live",
+  "area": "Data",
+  "since": "2026-12-16",
+  "summary": "Turn Vector3, CFrame, Color3 and tables into a buffer you can save.",
+  "apis": [
+    "SerializationService:SerializeValue",
+    "SerializationService:DeserializeValue"
+  ],
+  "instead": "Replaces hand-written {x, y, z} tables for DataStores.",
+  "source": "https://devforum.roblox.com/t/5035493",
+  "checked": "2026-12-26"
+}

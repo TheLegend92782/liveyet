@@ -1,0 +1,15 @@
+{
+  "id": "ui-stroke-upgrades",
+  "name": "UIStroke scaling and offset",
+  "status": "live",
+  "area": "UI",
+  "since": "2025-12-04",
+  "summary": "Strokes that scale with the screen.",
+  "apis": [
+    "UIStroke.StrokeSizingMode",
+    "UIStroke.BorderOffset",
+    "UIStroke.BorderStrokePosition"
+  ],
+  "source": "https://devforum.roblox.com/t/3958036",
+  "checked": "2026-12-26"
+}

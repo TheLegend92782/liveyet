@@ -1,0 +1,28 @@
+{
+  "id": "improved-navigation",
+  "name": "Improved Navigation (NavigationService)",
+  "status": "early",
+  "area": "NPCs",
+  "since": "2026-12-16",
+  "summary": "New pathfinding for NPCs of every size, with a path follower.",
+  "players": "Not in live games. Places saved in this program cannot be opened by normal players.",
+  "instead": "PathfindingService:CreatePath with AgentRadius and AgentHeight.",
+  "detect": {
+    "classes": [
+      "NavigationService",
+      "NavigationGenerator",
+      "NavigationMeshConfiguration",
+      "NavigationPathFollower"
+    ]
+  },
+  "test": {
+    "flags": [
+      "local n = game:GetService(\"NavigationService\")"
+    ],
+    "ignores": [
+      "local n = game:GetService(\"PathfindingService\")"
+    ]
+  },
+  "source": "https://devforum.roblox.com/t/5035446",
+  "checked": "2026-12-26"
+}

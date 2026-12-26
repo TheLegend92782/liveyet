@@ -1,0 +1,11 @@
+{
+  "id": "high-fidelity-motion",
+  "name": "High-Fidelity Motion",
+  "status": "studio",
+  "area": "Characters",
+  "since": "2026-12-08",
+  "summary": "More realistic walking and running for default characters.",
+  "players": "Players keep Classic Movement.",
+  "source": "https://devforum.roblox.com/t/5023799",
+  "checked": "2026-12-26"
+}

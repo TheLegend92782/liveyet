@@ -1,0 +1,13 @@
+{
+  "id": "haptic-effect",
+  "name": "HapticEffect",
+  "status": "live",
+  "area": "Input",
+  "since": "2025-09-16",
+  "summary": "Controller and phone rumble.",
+  "apis": [
+    "HapticEffect"
+  ],
+  "source": "https://devforum.roblox.com/t/3660577",
+  "checked": "2026-12-26"
+}

@@ -1,0 +1,13 @@
+{
+  "id": "datamodel-content",
+  "name": "CreateDataModelContentAsync",
+  "status": "live",
+  "area": "Assets",
+  "since": "2026-05-18",
+  "summary": "Bake an EditableMesh or EditableImage so it replicates.",
+  "apis": [
+    "AssetService:CreateDataModelContentAsync"
+  ],
+  "source": "https://devforum.roblox.com/t/4541898",
+  "checked": "2026-12-26"
+}

@@ -1,0 +1,14 @@
+{
+  "id": "ui-shadow",
+  "name": "UIShadow",
+  "status": "live",
+  "area": "UI",
+  "since": "2026-06-23",
+  "summary": "Real shadows behind UI.",
+  "apis": [
+    "UIShadow"
+  ],
+  "instead": "Replaces the 9-slice shadow image trick.",
+  "source": "https://devforum.roblox.com/t/4636263",
+  "checked": "2026-12-26"
+}

@@ -1,0 +1,17 @@
+{
+  "id": "corner-radius-each",
+  "name": "Round each corner on its own",
+  "status": "live",
+  "area": "UI",
+  "since": "2026-06-23",
+  "summary": "A different radius for every corner.",
+  "apis": [
+    "UICorner.TopLeftRadius",
+    "UICorner.TopRightRadius",
+    "UICorner.BottomLeftRadius",
+    "UICorner.BottomRightRadius"
+  ],
+  "note": "The official docs page still said \"currently in beta\" on Dec 26, 2026.",
+  "source": "https://devforum.roblox.com/t/4636263",
+  "checked": "2026-12-26"
+}

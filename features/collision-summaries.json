@@ -1,0 +1,14 @@
+{
+  "id": "collision-summaries",
+  "name": "Collision Summaries",
+  "status": "live",
+  "area": "Physics",
+  "since": "2026-10-06",
+  "summary": "Get the force and direction of a hit.",
+  "apis": [
+    "BasePart:BindToCollisionSummaries"
+  ],
+  "instead": "Better than guessing impact from Touched.",
+  "source": "https://devforum.roblox.com/t/4918568",
+  "checked": "2026-12-26"
+}

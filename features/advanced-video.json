@@ -1,0 +1,26 @@
+{
+  "id": "advanced-video",
+  "name": "VideoPlayer and VideoDisplay",
+  "status": "studio",
+  "area": "Media",
+  "since": "2025-10-02",
+  "summary": "New video objects with sync and 3D audio.",
+  "players": "Not working in live games. In April 2026 staff said the live beta was planned for the second half of 2026; no release post found yet.",
+  "instead": "VideoFrame.",
+  "detect": {
+    "classes": [
+      "VideoPlayer",
+      "VideoDisplay"
+    ]
+  },
+  "test": {
+    "flags": [
+      "Instance.new(\"VideoPlayer\")"
+    ],
+    "ignores": [
+      "Instance.new(\"VideoFrame\")"
+    ]
+  },
+  "source": "https://devforum.roblox.com/t/3972775",
+  "checked": "2026-12-26"
+}

@@ -1,0 +1,13 @@
+{
+  "id": "libmp",
+  "name": "LibMP (MicroProfiler API)",
+  "status": "live",
+  "area": "Performance",
+  "since": "2026-10",
+  "summary": "Read frame timing from your own scripts.",
+  "apis": [
+    "LibMP"
+  ],
+  "source": "https://devforum.roblox.com/t/4703136",
+  "checked": "2026-12-26"
+}

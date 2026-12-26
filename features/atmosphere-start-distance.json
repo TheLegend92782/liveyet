@@ -1,0 +1,13 @@
+{
+  "id": "atmosphere-start-distance",
+  "name": "Atmosphere.StartDistance",
+  "status": "live",
+  "area": "Lighting",
+  "since": "2026-12-09",
+  "summary": "Fog that starts away from the camera.",
+  "apis": [
+    "Atmosphere.StartDistance"
+  ],
+  "source": "https://devforum.roblox.com/t/5025106",
+  "checked": "2026-12-26"
+}

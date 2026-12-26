@@ -1,0 +1,46 @@
+{
+  "id": "orthographic-camera",
+  "name": "Orthographic Camera",
+  "status": "studio",
+  "area": "Camera",
+  "since": "2026-10-30",
+  "summary": "A camera with no perspective, for 2D, isometric and top-down games.",
+  "players": "Published games stay in normal perspective.",
+  "instead": "Put the camera far away with a low FieldOfView (around 5 to 10).",
+  "detect": {
+    "members": [
+      {
+        "name": "ProjectionType",
+        "on": [
+          "Camera"
+        ]
+      },
+      {
+        "name": "OrthographicSize"
+      },
+      {
+        "name": "OrthographicMode"
+      }
+    ],
+    "enums": [
+      "ProjectionType.Orthographic"
+    ],
+    "props": [
+      {
+        "class": "Camera",
+        "name": "ProjectionType",
+        "equals": 1
+      }
+    ]
+  },
+  "test": {
+    "flags": [
+      "workspace.CurrentCamera.ProjectionType = Enum.ProjectionType.Orthographic"
+    ],
+    "ignores": [
+      "workspace.CurrentCamera.FieldOfView = 10"
+    ]
+  },
+  "source": "https://devforum.roblox.com/t/4966772",
+  "checked": "2026-12-26"
+}

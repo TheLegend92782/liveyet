@@ -1,0 +1,14 @@
+{
+  "id": "frustum-streaming",
+  "name": "Frustum Streaming",
+  "status": "live",
+  "area": "Performance",
+  "since": "2026-09-29",
+  "summary": "Stream what the player is looking at.",
+  "apis": [
+    "Player.FrustumStreaming",
+    "Enum.FrustumStreamingMode"
+  ],
+  "source": "https://devforum.roblox.com/t/4904553",
+  "checked": "2026-12-26"
+}

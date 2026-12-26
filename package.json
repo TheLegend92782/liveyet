@@ -1,0 +1,19 @@
+{
+  "name": "liveyet",
+  "version": "0.1.0",
+  "description": "Is this Roblox feature live yet? Finds beta-only features in your scripts and place files before you publish.",
+  "type": "module",
+  "bin": { "liveyet": "bin/liveyet.js" },
+  "exports": "./src/index.js",
+  "files": ["bin", "src", "dist", "skills"],
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "build": "node scripts/build.js",
+    "test": "node scripts/build.js && node --test",
+    "watch-forum": "node scripts/watch.js",
+    "prepack": "node scripts/build.js"
+  },
+  "keywords": ["roblox", "luau", "studio", "beta", "lint", "rojo", "claude-code", "agent-skill"],
+  "license": "MIT",
+  "dependencies": { "fzstd": "^0.1.1" }
+}

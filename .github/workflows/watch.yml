@@ -1,0 +1,19 @@
+# Once a week: list new Roblox beta and release posts in an issue, so people know what to add.
+name: watch
+on:
+  schedule: [{ cron: '0 17 * * 6' }]
+  workflow_dispatch:
+permissions: { contents: read, issues: write }
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 22 }
+      - run: node scripts/watch.js 8 > news.md
+      - env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          if [ -s news.md ]; then
+            gh issue create --title "Roblox updates to check ($(date +%F))" --body-file news.md
+          fi

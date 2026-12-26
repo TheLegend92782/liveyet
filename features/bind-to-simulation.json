@@ -1,0 +1,13 @@
+{
+  "id": "bind-to-simulation",
+  "name": "BindToSimulation",
+  "status": "live",
+  "area": "Networking",
+  "since": "2026-04-29",
+  "summary": "Run code at a fixed rate on client and server.",
+  "apis": [
+    "RunService:BindToSimulation"
+  ],
+  "source": "https://devforum.roblox.com/t/4605516",
+  "checked": "2026-12-26"
+}

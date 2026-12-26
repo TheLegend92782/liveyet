@@ -1,0 +1,13 @@
+{
+  "id": "friends-who-played",
+  "name": "GetFriendsWhoPlayedAsync",
+  "status": "live",
+  "area": "Social",
+  "since": "2026-05-19",
+  "summary": "Friends who played your game, for friend leaderboards.",
+  "apis": [
+    "Player:GetFriendsWhoPlayedAsync"
+  ],
+  "source": "https://devforum.roblox.com/t/4644214",
+  "checked": "2026-12-26"
+}

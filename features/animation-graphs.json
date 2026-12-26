@@ -1,0 +1,13 @@
+{
+  "id": "animation-graphs",
+  "name": "Animation Graphs",
+  "status": "live",
+  "area": "Animation",
+  "since": "2026-07-15",
+  "summary": "Blend animations in a visual editor.",
+  "apis": [
+    "AnimationGraph"
+  ],
+  "source": "https://devforum.roblox.com/t/4739840",
+  "checked": "2026-12-26"
+}

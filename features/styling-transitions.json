@@ -1,0 +1,13 @@
+{
+  "id": "styling-transitions",
+  "name": "Styling Transitions",
+  "status": "live",
+  "area": "UI",
+  "since": "2026-07-27",
+  "summary": "UI tweens from a StyleRule, no script.",
+  "apis": [
+    "StyleRule:SetPropertyTransitions"
+  ],
+  "source": "https://devforum.roblox.com/t/4646870",
+  "checked": "2026-12-26"
+}

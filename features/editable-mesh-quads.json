@@ -1,0 +1,13 @@
+{
+  "id": "editable-mesh-quads",
+  "name": "Quads in EditableMesh",
+  "status": "live",
+  "area": "Assets",
+  "since": "2026-11-11",
+  "summary": "Four-sided faces.",
+  "apis": [
+    "EditableMesh:AddFace"
+  ],
+  "source": "https://devforum.roblox.com/t/4890142",
+  "checked": "2026-12-26"
+}

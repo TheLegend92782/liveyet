@@ -1,0 +1,28 @@
+{
+  "id": "surface-appearance-mixed",
+  "name": "CreateSurfaceAppearanceAsync with asset IDs",
+  "status": "studio",
+  "area": "Assets",
+  "since": "2026-11-05",
+  "summary": "Build a SurfaceAppearance at runtime from asset IDs and DataModel content.",
+  "players": "Only EditableImage maps work in live games. Asset IDs and DataModel content do not.",
+  "instead": "Use EditableImage for every map.",
+  "detect": {
+    "members": [
+      {
+        "name": "CreateSurfaceAppearanceAsync",
+        "maybe": true
+      }
+    ]
+  },
+  "test": {
+    "flags": [
+      "AssetService:CreateSurfaceAppearanceAsync({ ColorMap = c })"
+    ],
+    "ignores": [
+      "AssetService:CreateEditableImage()"
+    ]
+  },
+  "source": "https://devforum.roblox.com/t/4977713",
+  "checked": "2026-12-26"
+}

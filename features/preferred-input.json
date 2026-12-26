@@ -1,0 +1,14 @@
+{
+  "id": "preferred-input",
+  "name": "PreferredInput",
+  "status": "live",
+  "area": "Input",
+  "since": "2025-10-14",
+  "summary": "Which input the player is really using.",
+  "apis": [
+    "UserInputService.PreferredInput"
+  ],
+  "instead": "Replaces checking TouchEnabled and KeyboardEnabled.",
+  "source": "https://devforum.roblox.com/t/3750890",
+  "checked": "2026-12-26"
+}

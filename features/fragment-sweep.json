@@ -1,0 +1,16 @@
+{
+  "id": "fragment-sweep",
+  "name": "FragmentAsync and SweepPartAsync",
+  "status": "live",
+  "area": "Physics",
+  "since": "2026-07-07",
+  "summary": "Break and slice meshes while the game runs.",
+  "apis": [
+    "GeometryService:FragmentAsync",
+    "GeometryService:SweepPartAsync",
+    "GeometryService:GenerateFragmentSites"
+  ],
+  "note": "The new MeshParts are not saved when you publish or restart Studio.",
+  "source": "https://devforum.roblox.com/t/4515374",
+  "checked": "2026-12-26"
+}

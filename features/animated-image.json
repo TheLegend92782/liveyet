@@ -1,0 +1,37 @@
+{
+  "id": "animated-image",
+  "name": "AnimatedImage and AnimationPlayer",
+  "status": "studio",
+  "area": "UI",
+  "since": "2026-12-02",
+  "summary": "Upload and play 2D animations in ImageLabels.",
+  "players": "The animation will not play. Games using it cannot be published during the beta.",
+  "instead": "A sprite sheet: move ImageRectOffset in a script.",
+  "detect": {
+    "classes": [
+      "AnimationPlayer"
+    ],
+    "members": [
+      {
+        "name": "AddAnimatedImageClipAsync"
+      },
+      {
+        "name": "GetAnimatedImageClipFramesAsync"
+      }
+    ],
+    "enums": [
+      "AssetType.AnimatedImage"
+    ]
+  },
+  "test": {
+    "flags": [
+      "local a = Instance.new(\"AnimationPlayer\")",
+      "provider:AddAnimatedImageClipAsync(c, \"x\", frames)"
+    ],
+    "ignores": [
+      "local a = Instance.new(\"AnimationController\")"
+    ]
+  },
+  "source": "https://devforum.roblox.com/t/5012654",
+  "checked": "2026-12-26"
+}

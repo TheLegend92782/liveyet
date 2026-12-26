@@ -1,0 +1,14 @@
+{
+  "id": "server-authority",
+  "name": "Server Authority",
+  "status": "live",
+  "area": "Networking",
+  "since": "2026-07-09",
+  "summary": "The server checks movement, so speed and fly hacks fail.",
+  "apis": [
+    "Workspace.AuthorityMode",
+    "Player:GetCameraState"
+  ],
+  "source": "https://devforum.roblox.com/t/4727993",
+  "checked": "2026-12-26"
+}

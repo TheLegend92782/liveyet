@@ -1,0 +1,34 @@
+{
+  "id": "next-gen-physics",
+  "name": "Next Generation Physics Solver",
+  "status": "studio",
+  "area": "Physics",
+  "since": "2026-12-02",
+  "summary": "A new, more stable physics solver you turn on in Workspace.",
+  "players": "Live games keep the old solver. Careful: if you leave this Enabled, your live game switches by itself the day Roblox opens the live opt-in.",
+  "instead": "Set it back to Default before you publish.",
+  "detect": {
+    "members": [
+      {
+        "name": "NextGenerationPhysicsSolver"
+      }
+    ],
+    "props": [
+      {
+        "class": "Workspace",
+        "name": "NextGenerationPhysicsSolver",
+        "equals": 2
+      }
+    ]
+  },
+  "test": {
+    "flags": [
+      "print(workspace.NextGenerationPhysicsSolver)"
+    ],
+    "ignores": [
+      "workspace.Gravity = 100"
+    ]
+  },
+  "source": "https://devforum.roblox.com/t/5012672",
+  "checked": "2026-12-26"
+}

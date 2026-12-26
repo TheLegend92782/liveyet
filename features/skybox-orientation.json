@@ -1,0 +1,14 @@
+{
+  "id": "skybox-orientation",
+  "name": "SkyboxOrientation",
+  "status": "live",
+  "area": "Lighting",
+  "since": "2025-06-23",
+  "summary": "Turn the sky.",
+  "apis": [
+    "Sky.SkyboxOrientation"
+  ],
+  "note": "The forum title still says Studio Beta, but the post says it is fully out.",
+  "source": "https://devforum.roblox.com/t/3674945",
+  "checked": "2026-12-26"
+}

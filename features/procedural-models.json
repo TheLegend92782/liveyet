@@ -1,0 +1,13 @@
+{
+  "id": "procedural-models",
+  "name": "ProceduralModel",
+  "status": "live",
+  "area": "Building",
+  "since": "2026-05-18",
+  "summary": "3D models that rebuild when you change a number.",
+  "apis": [
+    "ProceduralModel"
+  ],
+  "source": "https://devforum.roblox.com/t/4642542",
+  "checked": "2026-12-26"
+}

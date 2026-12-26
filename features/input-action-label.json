@@ -1,0 +1,25 @@
+{
+  "id": "input-action-label",
+  "name": "InputActionLabel",
+  "status": "studio",
+  "area": "Input",
+  "since": "2026-08-06",
+  "summary": "A label that shows the right key or button for an InputAction by itself.",
+  "players": "The label does not work in published games.",
+  "instead": "InputAction.PreferredBinding plus InputBinding.DisplayName or DisplayImage. Those are live.",
+  "detect": {
+    "classes": [
+      "InputActionLabel"
+    ]
+  },
+  "test": {
+    "flags": [
+      "Instance.new(\"InputActionLabel\")"
+    ],
+    "ignores": [
+      "Instance.new(\"InputAction\")"
+    ]
+  },
+  "source": "https://devforum.roblox.com/t/4779420",
+  "checked": "2026-12-26"
+}

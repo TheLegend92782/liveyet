@@ -1,0 +1,14 @@
+{
+  "id": "ui-shadow-upgrades",
+  "name": "UIShadow on text, inset shadows",
+  "status": "live",
+  "area": "UI",
+  "since": "2026-11-05",
+  "summary": "Text shadows, inner shadows, gradient shadows.",
+  "apis": [
+    "UIShadow.Mode",
+    "UIShadow.ShowBehindParent"
+  ],
+  "source": "https://devforum.roblox.com/t/4934553",
+  "checked": "2026-12-26"
+}

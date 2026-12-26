@@ -1,0 +1,24 @@
+name: LiveYet
+description: Fail the build when your Roblox game uses a feature that is not live yet.
+inputs:
+  path:
+    description: Folder, script or place file to check.
+    default: .
+  strict:
+    description: Set to true to also fail on "maybe" matches.
+    default: 'false'
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      working-directory: ${{ github.action_path }}
+      run: npm ci --silent && npm run --silent build
+    - shell: bash
+      env:
+        ACTION: ${{ github.action_path }}
+        TARGET: ${{ inputs.path }}
+        STRICT: ${{ inputs.strict }}
+      run: |
+        args=()
+        if [ "$STRICT" = "true" ]; then args+=(--strict); fi
+        node "$ACTION/bin/liveyet.js" check "$TARGET" "${args[@]}"

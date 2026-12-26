@@ -1,0 +1,15 @@
+{
+  "id": "color3-contrast",
+  "name": "Color3 contrast methods",
+  "status": "live",
+  "area": "UI",
+  "since": "2026-11-03",
+  "summary": "Pick readable text colors in one call.",
+  "apis": [
+    "Color3:GetContrastRatio",
+    "Color3:GetContrastingColor",
+    "Color3:GetLuminance"
+  ],
+  "source": "https://devforum.roblox.com/t/4974212",
+  "checked": "2026-12-26"
+}

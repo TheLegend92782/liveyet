@@ -1,0 +1,15 @@
+{
+  "id": "ui-gradient-upgrades",
+  "name": "Radial and conic UIGradient",
+  "status": "live",
+  "area": "UI",
+  "since": "2026-10-29",
+  "summary": "New gradient types, tiling and scale.",
+  "apis": [
+    "UIGradient.Type",
+    "UIGradient.TileMode",
+    "UIGradient.Scale"
+  ],
+  "source": "https://devforum.roblox.com/t/4846594",
+  "checked": "2026-12-26"
+}

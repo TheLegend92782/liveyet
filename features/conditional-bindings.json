@@ -1,0 +1,17 @@
+{
+  "id": "conditional-bindings",
+  "name": "if local and while local",
+  "status": "live",
+  "area": "Luau",
+  "since": "2026-12-02",
+  "summary": "Make a variable right inside an if or while line.",
+  "apis": [
+    "if local",
+    "if const",
+    "while local",
+    "while const"
+  ],
+  "instead": "Replaces: local x = f() then if x then.",
+  "source": "https://devforum.roblox.com/t/4918297",
+  "checked": "2026-12-26"
+}

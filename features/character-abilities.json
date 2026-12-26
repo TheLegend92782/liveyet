@@ -1,0 +1,11 @@
+{
+  "id": "character-abilities",
+  "name": "Character Controller Library: custom abilities and object grabbing",
+  "status": "studio",
+  "area": "Characters",
+  "since": "2026-09-10",
+  "summary": "Add your own abilities, and let players grab, hold and throw things.",
+  "players": "Live games run the version without the new abilities.",
+  "source": "https://devforum.roblox.com/t/4863739",
+  "checked": "2026-12-26"
+}

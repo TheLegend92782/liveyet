@@ -1,0 +1,30 @@
+{
+  "id": "sound-acoustics",
+  "name": "Acoustic simulation on Sound",
+  "status": "studio",
+  "area": "Audio",
+  "since": "2026-11-24",
+  "summary": "Walls muffle and rooms echo for normal Sound objects (\"Sounds Use Wiring\").",
+  "players": "Normal Sounds play without it.",
+  "instead": "AudioPlayer + AudioEmitter. Acoustic simulation is live for those.",
+  "detect": {
+    "members": [
+      {
+        "name": "AcousticSimulationEnabled",
+        "on": [
+          "Sound"
+        ]
+      }
+    ]
+  },
+  "test": {
+    "flags": [
+      "local s = Instance.new(\"Sound\")\ns.AcousticSimulationEnabled = false"
+    ],
+    "ignores": [
+      "local e = Instance.new(\"AudioEmitter\")\ne.AcousticSimulationEnabled = true"
+    ]
+  },
+  "source": "https://devforum.roblox.com/t/5003368",
+  "checked": "2026-12-26"
+}

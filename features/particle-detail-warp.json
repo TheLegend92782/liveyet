@@ -1,0 +1,95 @@
+{
+  "id": "particle-detail-warp",
+  "name": "Particle detail, warp and alpha erosion",
+  "status": "studio",
+  "area": "Effects",
+  "since": "2026-12-04",
+  "summary": "Extra texture layer, warping and dissolve for ParticleEmitter and ParticleEmitter2D.",
+  "players": "Players see the particle without the new effects.",
+  "instead": "A flipbook texture, or two emitters stacked.",
+  "detect": {
+    "members": [
+      {
+        "name": "DetailEnabled",
+        "on": [
+          "ParticleEmitter",
+          "ParticleEmitter2D"
+        ]
+      },
+      {
+        "name": "DetailContent",
+        "on": [
+          "ParticleEmitter",
+          "ParticleEmitter2D"
+        ]
+      },
+      {
+        "name": "DetailWarpStrength",
+        "on": [
+          "ParticleEmitter",
+          "ParticleEmitter2D"
+        ]
+      },
+      {
+        "name": "WarpEnabled",
+        "on": [
+          "ParticleEmitter",
+          "ParticleEmitter2D"
+        ]
+      },
+      {
+        "name": "WarpContent",
+        "on": [
+          "ParticleEmitter",
+          "ParticleEmitter2D"
+        ]
+      },
+      {
+        "name": "BaseWarpStrength",
+        "on": [
+          "ParticleEmitter",
+          "ParticleEmitter2D"
+        ]
+      },
+      {
+        "name": "AlphaErosion",
+        "on": [
+          "ParticleEmitter",
+          "ParticleEmitter2D"
+        ]
+      }
+    ],
+    "props": [
+      {
+        "class": "ParticleEmitter",
+        "name": "DetailEnabled",
+        "equals": true
+      },
+      {
+        "class": "ParticleEmitter",
+        "name": "WarpEnabled",
+        "equals": true
+      },
+      {
+        "class": "ParticleEmitter2D",
+        "name": "DetailEnabled",
+        "equals": true
+      },
+      {
+        "class": "ParticleEmitter2D",
+        "name": "WarpEnabled",
+        "equals": true
+      }
+    ]
+  },
+  "test": {
+    "flags": [
+      "local p = Instance.new(\"ParticleEmitter\")\np.WarpEnabled = true"
+    ],
+    "ignores": [
+      "local p = Instance.new(\"ParticleEmitter\")\np.Enabled = true"
+    ]
+  },
+  "source": "https://devforum.roblox.com/t/5016333",
+  "checked": "2026-12-26"
+}

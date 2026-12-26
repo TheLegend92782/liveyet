@@ -1,0 +1,13 @@
+{
+  "id": "viewport-display-size",
+  "name": "ViewportDisplaySize",
+  "status": "live",
+  "area": "UI",
+  "since": "2025-10-21",
+  "summary": "Tells you small, medium or large screen.",
+  "apis": [
+    "GuiService.ViewportDisplaySize"
+  ],
+  "source": "https://devforum.roblox.com/t/3880384",
+  "checked": "2026-12-26"
+}

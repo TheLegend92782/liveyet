@@ -1,0 +1,13 @@
+{
+  "id": "speech-to-text",
+  "name": "Speech-to-Text",
+  "status": "live",
+  "area": "Audio",
+  "since": "2026-05-11",
+  "summary": "Voice commands. Players must be 13+ and verified.",
+  "apis": [
+    "AudioSpeechToText"
+  ],
+  "source": "https://devforum.roblox.com/t/4357786",
+  "checked": "2026-12-26"
+}
