@@ -17,18 +17,29 @@ export function tokenize(src) {
     const stop = end < 0 ? src.length : end;
     return [i + m[0].length, stop, Math.min(src.length, stop + close.length)];
   };
+  const readEscape = () => {
+    // at "\" : returns the text it stands for (roughly) and moves past it
+    const e = src[i + 1] ?? '';
+    i += 2;
+    if (e === 'z') { while (i < src.length && /\s/.test(src[i])) if (src[i++] === '\n') line++; return ''; }
+    if (e === '\r' && src[i] === '\n') i++;
+    if (e === '\n' || e === '\r') { line++; return '\n'; }
+    if (e === 'u' && src[i] === '{') { while (i < src.length && /[{\da-fA-F]/.test(src[i])) i++; if (src[i] === '}') i++; return ''; }
+    return e;
+  };
   const readInterp = () => {
     // i is just after ` or after the } that closed an expression
     let v = '';
+    const l = line;
     while (i < src.length) {
       const c = src[i];
-      if (c === '\\') { v += src[i + 1] ?? ''; i += 2; continue; }
+      if (c === '\\') { v += readEscape(); continue; }
       if (c === '\n') line++;
-      if (c === '`') { i++; push('str', v); return; }
-      if (c === '{') { i++; push('str', v); braces.push(0); return; }
+      if (c === '`') { i++; push('str', v, l); return; }
+      if (c === '{') { i++; push('str', v, l); braces.push(0); return; }
       v += c; i++;
     }
-    push('str', v);
+    push('str', v, l);
   };
   while (i < src.length) {
     const c = src[i];
@@ -56,7 +67,7 @@ export function tokenize(src) {
       const l = line;
       i++;
       while (i < src.length && src[i] !== c && src[i] !== '\n') {
-        if (src[i] === '\\') { if (src[i + 1] === '\n') line++; v += src[i + 1] ?? ''; i += 2; } else v += src[i++];
+        if (src[i] === '\\') v += readEscape(); else v += src[i++];
       }
       if (src[i] === c) i++;
       push('str', v, l);
@@ -85,36 +96,103 @@ export function tokenize(src) {
 const MAKERS = new Set(['new', 'createElement', 'New', 'create', 'Create', 'e', 'GetService', 'getService', 'FindService']);
 const FINDERS = new Set(['FindFirstChildOfClass', 'FindFirstChildWhichIsA', 'FindFirstAncestorOfClass', 'FindFirstAncestorWhichIsA']);
 
-/** Best-effort map of variable name -> class name (or '?' for a required module). */
+/**
+ * Best-effort guess of what each variable is: a class name, '?' for a required module, '' for unknown.
+ * One name can be used for different things in a file, so ask with the place where it is used.
+ */
 function guessTypes(toks) {
-  const types = new Map();
+  const types = new Map(); // name -> [{ at, type }], in file order
   const seen = new Set();
   const v = (i) => toks[i]?.v;
+  const is = (i, p) => toks[i]?.t === 'p' && toks[i].v === p;
+  const opens = (i) => is(i, '(') || is(i, '{') || is(i, '[');
+  const closes = (i) => is(i, ')') || is(i, '}') || is(i, ']');
+  const set = (name, at, type) => {
+    if (!types.has(name)) types.set(name, []);
+    types.get(name).push({ at, type });
+  };
+
+  /** Type of the expression at k. Also returns where it ends, so `a, b = x, y` can go on from there. */
+  const infer = (k) => {
+    if (v(k) === 'require') return { type: '?', end: k };
+    const l = toks[k - 1].line;
+    const start = k;
+    let type = null;
+    let depth = 0;
+    for (; k < start + 24 && toks[k] && toks[k].line === l; k++) {
+      if (opens(k)) depth++;
+      else if (closes(k)) { if (--depth < 0) break; }
+      else if (is(k, ';') || (toks[k].t === 'id' && v(k) === 'local') || (depth === 0 && is(k, ','))) break;
+      if (type !== null) continue;
+      if (depth === 0 && v(k) === 'CurrentCamera' && is(k - 1, '.') && !is(k + 1, '.') && !is(k + 1, ':')) { type = 'Camera'; continue; }
+      if (toks[k].t === 'str') {
+        const call = is(k - 1, '(');
+        const fn = v(call ? k - 2 : k - 1);
+        if (!MAKERS.has(fn) && !FINDERS.has(fn)) continue;
+        let after = k + 1;
+        if (call) for (let d = 1; d && after < k + 400 && toks[after]; after++) d += opens(after) ? 1 : closes(after) ? -1 : 0;
+        // GetService("X").Child is not an X.
+        if (is(after, '.') || (is(after, ':') && v(after + 1) !== 'Clone')) {
+          if (v(after + 1) !== 'CurrentCamera') type = '';
+        } else type = toks[k].v;
+      } else if (is(k, '::') && toks[k + 1]?.t === 'id') {
+        type = /^[A-Z]/.test(v(k + 1)) ? v(k + 1) : '';
+        if (type) seen.add(type);
+      }
+    }
+    return { type, end: k };
+  };
+
   for (let i = 0; i < toks.length; i++) {
     const t = toks[i];
     if (t.t === 'str' && /^[A-Z]\w+$/.test(t.v)) seen.add(t.v);
     if (t.t !== 'id') continue;
-    // name: ClassName   (type annotation, including function parameters)
-    if (v(i + 1) === ':' && toks[i + 2]?.t === 'id' && /^[A-Z]/.test(v(i + 2)) && !['(', '{', '"'].includes(v(i + 3)) && toks[i + 3]?.t !== 'str') {
-      types.set(t.v, v(i + 2));
-      seen.add(v(i + 2));
-    }
-    // name = <expression with a class name in it>
     let j = i + 1;
-    if (v(j) === ':') { while (j < toks.length && j < i + 12 && v(j) !== '=') j++; }
-    if (v(j) !== '=' || toks[j].t !== 'p') continue;
-    if (v(j + 1) === 'require') { types.set(t.v, '?'); continue; }
-    if (v(j + 1) === 'workspace' && v(j + 3) === 'CurrentCamera') { types.set(t.v, 'Camera'); continue; }
-    const l = toks[j].line;
-    for (let k = j + 1; k < j + 24 && toks[k] && toks[k].line === l; k++) {
-      if (toks[k].t === 'str' && (MAKERS.has(v(k - 1)) || FINDERS.has(v(k - 1)) || (v(k - 1) === '(' && (MAKERS.has(v(k - 2)) || FINDERS.has(v(k - 2)))))) {
-        types.set(t.v, toks[k].v);
-        break;
+    let typed = false;
+    if (is(j, ':') && toks[i + 2]?.t !== 'p') {
+      // obj:Method(...) is a call, not a type
+      if (v(i + 2) !== 'typeof' && (is(i + 3, '(') || is(i + 3, '{') || toks[i + 3]?.t === 'str')) continue;
+      // name: ClassName   (type annotation, including function parameters)
+      if (toks[i + 2]?.t === 'id' && /^[A-Z]/.test(v(i + 2))) {
+        set(t.v, i, v(i + 2));
+        seen.add(v(i + 2));
+        typed = true;
       }
-      if (v(k) === '::' && toks[k + 1]?.t === 'id') { types.set(t.v, v(k + 1)); seen.add(v(k + 1)); break; }
+    }
+    if (is(j, ':')) {
+      // Skip the type to find its `=`. Stop where the type ends, or we'd read the next statement.
+      let depth = 0;
+      for (j++; j < i + 40 && toks[j]; j++) {
+        if (depth === 0 && (is(j, '=') || is(j, ',') || is(j, ';') || closes(j))) break;
+        const wordAfterType = toks[j].t === 'id' && (toks[j - 1].t !== 'p' || closes(j - 1) || is(j - 1, '?') || is(j - 1, '>'));
+        if (depth === 0 && wordAfterType) break;
+        if (opens(j)) depth++;
+        else if (closes(j)) depth--;
+      }
+    }
+    if (!is(j, '=')) continue;
+    // name = <expression with a class name in it>, or: local a, b = <one>, <two>
+    const names = [i];
+    while (is(names[0] - 1, ',') && toks[names[0] - 2]?.t === 'id') names.unshift(names[0] - 2);
+    const isLocal = v(names[0] - 1) === 'local';
+    if (!isLocal) names.splice(0, names.length - 1);
+    let k = j + 1;
+    let more = true;
+    for (const n of names) {
+      const { type, end } = more ? infer(k) : { type: null };
+      // A new local hides the old one, also when we can't tell what it is.
+      if (type !== null) set(v(n), n, type);
+      else if (isLocal && !typed && !(more && v(k) === 'nil')) set(v(n), n, '');
+      more = more && is(end, ',');
+      k = end + 1;
     }
   }
-  return { types, seen };
+  /** The last thing `name` was set to before token `at`, else the first thing after it. */
+  const typeOf = (name, at) => {
+    const all = types.get(name);
+    return (all?.findLast((x) => x.at < at) ?? all?.[0])?.type || undefined;
+  };
+  return { typeOf, seen };
 }
 
 /**
@@ -134,13 +212,13 @@ export function scanLuau(src, features) {
     }
     for (const e of f.detect?.enums ?? []) enums.set(e, f);
   }
-  const { types, seen } = guessTypes(toks);
+  const { typeOf, seen } = guessTypes(toks);
   const found = new Map();
   const add = (f, tok, match, sure) => {
     const key = `${f.id}:${tok.line}`;
     const old = found.get(key);
-    if (!old) found.set(key, { id: f.id, line: tok.line, match, sure });
-    else if (sure && !old.sure) { old.sure = true; old.match = match; }
+    // One line can hold a maybe and a sure match: the sure one decides the exit code.
+    if (!old || (sure && !old.sure)) found.set(key, { id: f.id, line: tok.line, match, sure });
   };
   const stack = []; // for each open `{`: the class being built, if we know it
   for (let i = 0; i < toks.length; i++) {
@@ -149,8 +227,10 @@ export function scanLuau(src, features) {
     const next = toks[i + 1];
     if (t.t === 'p' && t.v === '{') {
       // createElement("X", {   or   New "X" {
-      const s = prev?.v === ',' ? toks[i - 2] : prev;
-      const maker = prev?.v === ',' ? toks[i - 4] : prev?.v === ')' ? null : toks[i - 2];
+      // or   New("X") {   or   New("X")({
+      const close = prev?.v === ')' ? i - 1 : prev?.v === '(' && toks[i - 2]?.v === ')' ? i - 2 : 0;
+      const s = close ? toks[close - 1] : prev?.v === ',' ? toks[i - 2] : prev;
+      const maker = close ? toks[close - 3] : prev?.v === ',' ? toks[i - 4] : toks[i - 2];
       stack.push(s?.t === 'str' && MAKERS.has(maker?.v) ? s.v : null);
       continue;
     }
@@ -173,7 +253,7 @@ export function scanLuau(src, features) {
     const owner = access && toks[i - 2]?.t === 'id' ? toks[i - 2] : null;
     if (owner?.v === 'Enum' || toks[i - 4]?.v === 'Enum') continue; // Enum.OrthographicMode.X
     if (access && toks[i - 3]?.v === 'function') continue; // their own method with the same name
-    const type = access ? (owner?.v === 'CurrentCamera' ? 'Camera' : types.get(owner?.v)) : stack[stack.length - 1];
+    const type = access ? (owner?.v === 'CurrentCamera' ? 'Camera' : typeOf(owner?.v, i)) : stack[stack.length - 1];
     if (type === '?') continue; // comes from a module, not the engine
     for (const { f, m } of members.get(t.v)) {
       if (type && m.on && !m.on.includes(type)) continue;

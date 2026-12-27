@@ -9,7 +9,7 @@ const norm = (s) => s.toLowerCase().replace(/[^a-z0-9]/g, '');
 /** Every API name a feature is known by. */
 export function namesOf(f) {
   const d = f.detect ?? {};
-  return [f.name, f.id, ...(f.apis ?? []), ...(d.classes ?? []), ...(d.enums ?? []), ...(d.members ?? []).flatMap((m) => [m.name, ...(m.on ?? []).map((c) => `${c}.${m.name}`)])];
+  return [f.name, f.id, ...(f.apis ?? []), ...(d.classes ?? []), ...(d.enums ?? []).flatMap((e) => [e, `Enum.${e}`]), ...(d.props ?? []).map((p) => `${p.class}.${p.name}`), ...(d.members ?? []).flatMap((m) => [m.name, ...(m.on ?? []).map((c) => `${c}.${m.name}`)])];
 }
 
 /** Find features by name, API or plain words. Best match first. */

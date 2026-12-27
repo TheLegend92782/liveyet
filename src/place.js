@@ -13,7 +13,7 @@ function unlz4(src, size) {
     const token = src[i++];
     let n = token >> 4;
     if (n === 15) { let b; do { b = src[i++]; n += b; } while (b === 255); }
-    if (o + n > size) throw new Error('bad LZ4 data');
+    if (!(i + n <= src.length && o + n <= size)) throw new Error('bad LZ4 data');
     out.set(src.subarray(i, i + n), o);
     i += n; o += n;
     if (i >= src.length) break;
@@ -22,9 +22,10 @@ function unlz4(src, size) {
     if (back === 0 || back > o) throw new Error('bad LZ4 data');
     n = (token & 15) + 4;
     if ((token & 15) === 15) { let b; do { b = src[i++]; n += b; } while (b === 255); }
-    if (o + n > size) throw new Error('bad LZ4 data');
+    if (!(o + n <= size)) throw new Error('bad LZ4 data');
     while (n--) { out[o] = out[o - back]; o++; }
   }
+  if (o !== size) throw new Error('bad LZ4 data');
   return out;
 }
 
@@ -77,7 +78,7 @@ function readBinary(b, wanted) {
         for (const id of t.ids) {
           const l = u32(d, at);
           const s = text.decode(d.subarray(at + 4, at + 4 + l));
-          at += 4 + l;
+          at += 4 + l; // bytes, not letters
           if (prop === 'Name') items.get(id).name = s; else items.get(id).props[prop] = s;
         }
       } else if (type === 2) t.ids.forEach((id, k) => { items.get(id).props[prop] = d[at + k] === 1; });
@@ -105,11 +106,11 @@ function readXml(src, wanted) {
   const stack = [];
   let next = 0;
   // CDATA is matched first so script source can never look like a tag.
-  const re = /<!\[CDATA\[[\s\S]*?\]\]>|<Item\s+class="([^"]+)"[^>]*?(\/)?>|<\/Item>|<(string|ProtectedString|bool|token) name="([^"]+)">(<!\[CDATA\[([\s\S]*?)\]\]>|[^<]*)<\/\3>/g;
+  const re = /<!\[CDATA\[[\s\S]*?\]\]>|<Item\s(?:[^>]*?\s)?class="([^"]+)"[^>]*?(\/)?>|<\/Item>|<(string|ProtectedString|bool|token) name="([^"]+)">(<!\[CDATA\[([\s\S]*?)\]\]>|[^<]*)<\/\3>/g;
   for (let m; (m = re.exec(src));) {
     if (m[1]) {
       items.set(next, { class: m[1], name: m[1], parent: stack.length ? stack[stack.length - 1] : -1, props: {} });
-      if (!m[2]) stack.push(next);
+      if (!m[2]) stack.push(next); // <Item ... /> has no closing tag
       next++;
     } else if (m[0] === '</Item>') stack.pop();
     else if (m[3]) {

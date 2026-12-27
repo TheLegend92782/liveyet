@@ -26,13 +26,16 @@ const PLACE = new Set(['.rbxl', '.rbxm', '.rbxlx', '.rbxmx']);
 
 function die(msg) { console.error(msg); process.exit(2); }
 
-function* walk(path, top = true) {
+function* walk(path, onError, top = true) {
   let s;
   try { s = statSync(path); } catch { die(`Can't find ${path}`); }
-  if (!s.isDirectory()) { if (top || CODE.has(extname(path)) || PLACE.has(extname(path))) yield path; return; }
-  for (const e of readdirSync(path, { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name))) {
+  const ext = extname(path).toLowerCase();
+  if (!s.isDirectory()) { if (top || CODE.has(ext) || PLACE.has(ext)) yield path; return; }
+  let entries;
+  try { entries = readdirSync(path, { withFileTypes: true }); } catch (e) { onError(path, e); return; }
+  for (const e of entries.sort((a, b) => a.name.localeCompare(b.name))) {
     if (e.isSymbolicLink() || SKIP.has(e.name)) continue;
-    yield* walk(join(path, e.name), false);
+    yield* walk(join(path, e.name), onError, false);
   }
 }
 
@@ -55,7 +58,11 @@ const rest = [];
 for (let i = 0; i < args.length; i++) {
   if (args[i] === '--json') opts.json = true;
   else if (args[i] === '--strict') opts.strict = true;
-  else if (args[i] === '--allow') opts.allow = (args[++i] ?? '').split(',').filter(Boolean);
+  else if (args[i] === '--allow') {
+    const ids = (args[++i] ?? '').split(',').map((s) => s.trim()).filter(Boolean);
+    if (!ids.length) die('--allow needs a feature id, for example --allow ui-blur');
+    opts.allow.push(...ids);
+  }
   else if (args[i] === '-h' || args[i] === '--help') { console.log(HELP); process.exit(0); }
   else if (args[i].startsWith('--')) die(`Unknown option ${args[i]}\n\n${HELP}`);
   else rest.push(args[i]);
@@ -77,7 +84,7 @@ if (cmd === 'list') {
   const broken = [];
   let files = 0;
   for (const p of params.length ? params : ['.']) {
-    for (const file of walk(p)) {
+    for (const file of walk(p, (dir, e) => broken.push({ file: relative(process.cwd(), dir) || dir, error: e.message }))) {
       const ext = extname(file).toLowerCase();
       if (!CODE.has(ext) && !PLACE.has(ext)) die(`Can't read ${file}. Give me a script or a place file.`);
       const name = relative(process.cwd(), file) || file;
@@ -107,7 +114,7 @@ if (cmd === 'list') {
     const maybe = new Set(results.map((r) => r.id)).size - n;
     if (!files && broken.length) console.log(yellow('\nNothing was checked.'));
     else if (!files) console.log(yellow('No scripts or place files found here, so nothing was checked.'));
-    else console.log(`\n${n ? red(`${n} feature${n > 1 ? 's' : ''} not live yet`) : green('Nothing here is known to be stuck in beta')}${maybe ? yellow(`, ${maybe} to look at`) : ''}  ${dim(`(${files} file${files === 1 ? '' : 's'} checked${broken.length ? `, ${broken.length} could not be read` : ''})`)}`);
+    else console.log(`\n${n ? red(`${n} feature${n > 1 ? 's' : ''} not live yet`) : broken.length ? yellow('Not everything could be checked') : green('Nothing here is known to be stuck in beta')}${maybe ? yellow(`, ${maybe} to look at`) : ''}  ${dim(`(${files} file${files === 1 ? '' : 's'} checked${broken.length ? `, ${broken.length} could not be read` : ''})`)}`);
     if (files && blind.length) console.log(dim(`Only covers features on the list. Can't be checked, look yourself: ${blind.map((f) => f.name).join('; ')}.`));
   }
   // exitCode, not exit(): long output to a pipe must finish first.

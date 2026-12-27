@@ -64,3 +64,33 @@ test('says so when the file is not a place', () => assert.throws(() => scanPlace
 test('says so when the file is cut off', () => { const b = binary(true); assert.throws(() => scanPlace(b.subarray(0, b.length - 200), rules), /cut off/);
   assert.throws(() => scanPlace(enc.encode('<roblox version="4"><Item class="Folder">'), rules), /cut off/);
 });
+
+const head = [...utf('<roblox!'), 0x89, 0xff, 0x0d, 0x0a, 0x1a, 0x0a, 0, 0, ...Array(16).fill(0)];
+test('binary: names with accents or emoji do not shift the next script', () => {
+  const src = 'local v = Instance.new("VideoPlayer")';
+  const file = new Uint8Array([...head,
+    ...chunk('INST', [...u32(0), ...str('Script'), 0, ...u32(2), ...refs([0, 1])]),
+    ...chunk('PROP', [...u32(0), ...str('Name'), 1, ...str('Café 日本'), ...str('Main')]),
+    ...chunk('PROP', [...u32(0), ...str('Source'), 1, ...str('-- é 日本'), ...str(src)]),
+    ...chunk('END', utf('</roblox>'))]);
+  assert.deepEqual(got(file), [['advanced-video', 'Main', 1]]);
+});
+test('binary: a damaged LZ4 chunk is an error, not a clean file', () => {
+  const d = [...u32(0), ...str('UIBlur'), 0, ...u32(1), ...refs([0])];
+  for (const body of [lz4(d).slice(0, -10), lz4(d.slice(0, 5)), [0xf0, 255]]) {
+    const file = new Uint8Array([...head, ...utf('INST'), ...u32(body.length), ...u32(d.length), 0, 0, 0, 0, ...body, ...chunk('END', utf('</roblox>'))]);
+    assert.throws(() => scanPlace(file, rules), /LZ4/);
+  }
+});
+const xml = (s) => enc.encode(`<roblox version="4">${s}</roblox>`);
+test('XML: text is unescaped once only', () => {
+  const src = (s) => xml(`<Item class="Script"><Properties><string name="Name">A&amp;lt;B</string><ProtectedString name="Source">${s}</ProtectedString></Properties></Item>`);
+  assert.deepEqual(got(src('Instance.new(&quot;UIBlur&quot;)')), [['ui-blur', 'A&lt;B', 1]]);
+  assert.deepEqual(got(src('print("&amp;quot;) Instance.new(&amp;quot;UIBlur")')), []);
+});
+test('XML: an empty <Item/> does not swallow what follows', () => {
+  assert.deepEqual(got(xml('<Item class="Folder" referent="0"/><Item class="UIBlur" referent="1"></Item>')), [['ui-blur', 'UIBlur', undefined]]);
+});
+test('XML: attributes in any order', () => {
+  assert.deepEqual(got(xml('<Item referent="0" class="UIBlur"></Item>')), [['ui-blur', 'UIBlur', undefined]]);
+});
